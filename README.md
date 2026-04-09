@@ -93,6 +93,45 @@ O serviço já possui suporte para deployment e HPA:
 
 O deployment usa probes em `/health` e configura limites de CPU/memória. O HPA escala entre `2` e `6` réplicas com base em utilização média de CPU de `60%`.
 
+## Helm
+
+O serviço inclui um Helm chart completo para facilitar o deployment no Kubernetes:
+
+- `helm/wizard-api/`: chart do serviço wizard-api
+- `helm/wizard-api/Chart.yaml`: metadados do chart
+- `helm/wizard-api/values.yaml`: valores configuráveis
+- `helm/wizard-api/templates/`: templates dos recursos Kubernetes
+
+### Instalação via Helm
+
+1. Instale o chart:
+
+   ```bash
+   helm install wizard-api ./helm/wizard-api
+   ```
+
+2. Atualize os valores se necessário:
+
+   ```bash
+   helm upgrade wizard-api ./helm/wizard-api --set replicaCount=5
+   ```
+
+3. Verifique o status:
+
+   ```bash
+   helm status wizard-api
+   ```
+
+### Valores Configuráveis
+
+- `replicaCount`: número de réplicas (padrão: 3)
+- `image.repository`: repositório da imagem Docker
+- `image.tag`: tag da imagem
+- `resources`: limites e requests de CPU/memória
+- `autoscaling`: configuração do HPA
+- `env`: variáveis de ambiente
+- `ingress`: configuração de ingress (desabilitado por padrão)
+
 ## Testes de Carga
 
 O `locust` está configurado em `locust/teste_carga.py` para:
