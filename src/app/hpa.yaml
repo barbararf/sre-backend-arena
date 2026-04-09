@@ -1,0 +1,19 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: wizard-api-hpa
+  namespace: desafio-jeitto
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: wizard-api
+  minReplicas: 2  # Mantém 2 por segurança (Alta Disponibilidade)
+  maxReplicas: 6  # Limite máximo para não fritar o seu PC ou o orçamento
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60 # Se a média de CPU dos pods passar de 60%, ele escala

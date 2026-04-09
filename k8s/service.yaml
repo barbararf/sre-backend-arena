@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-proxy
+  namespace: infra-gateway
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: api-proxy
+  namespace: infra-gateway
+subsets:
+  - addresses:
+      - ip: 10.43.223.83
+    ports:
+      - name: http
+        port: 80
+        protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana-proxy
+  namespace: infra-gateway
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: grafana-proxy
+  namespace: infra-gateway
+subsets:
+  - addresses:
+      - ip: 10.43.235.54
+    ports:
+      - name: http
+        port: 80
+        protocol: TCP

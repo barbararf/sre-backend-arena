@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wizard-api
+  namespace: desafio-jeitto
+  labels:
+    app: wizard-api
+spec:
+  replicas: 3 
+  selector:
+    matchLabels:
+      app: wizard-api
+  template:
+    metadata:
+      labels:
+        app: wizard-api
+    spec:
+      containers:
+      - name: wizard-api
+        image: wizard-api:v2 
+        ports:
+        - containerPort: 8000        
+        envFrom:
+        - secretRef:
+            name: wizard-api-env
+        resources:
+          limits:
+            memory: "350Mi"
+        resources:
+          requests:
+            memory: "200Mi"
+            cpu: "500m"
+          limits:
+            memory: "350Mi"
+            cpu: "1500m"            
+        
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 10
