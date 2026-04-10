@@ -5,7 +5,9 @@ metadata:
   namespace: infra-gateway
   annotations:
     ingress.kubernetes.io/ssl-redirect: "false"
-    traefik.ingress.kubernetes.io/router.middlewares: "infra-gateway-strip-api@kubernetescrd"
+    traefik.ingress.kubernetes.io/router.middlewares: |
+      infra-gateway-strip-api@kubernetescrd,
+      infra-gateway-api-ratelimit@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:

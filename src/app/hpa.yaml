@@ -8,12 +8,26 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: wizard-api
-  minReplicas: 2  # Mantém 2 por segurança (Alta Disponibilidade)
-  maxReplicas: 6  # Limite máximo para não fritar o seu PC ou o orçamento
+  minReplicas: 2  
+  maxReplicas: 4  
   metrics:
   - type: Resource
     resource:
       name: cpu
       target:
         type: Utilization
-        averageUtilization: 60 # Se a média de CPU dos pods passar de 60%, ele escala
+        averageUtilization: 80 
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+      policies:
+      - type: Pods
+        value: 1
+        periodSeconds: 120
+      selectPolicy: Min

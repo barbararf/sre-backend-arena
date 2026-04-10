@@ -52,18 +52,26 @@ ingress:
 
 resources:
   limits:
-    cpu: 1500m
+    cpu: 375m
     memory: 350Mi
   requests:
-    cpu: 500m
-    memory: 200Mi
+    cpu: 50m
+    memory: 125Mi
 
 autoscaling:
   enabled: true
   minReplicas: 2
-  maxReplicas: 6
-  targetCPUUtilizationPercentage: 60
-  # targetMemoryUtilizationPercentage: 80
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+      policies:
+      - type: Pods
+        value: 1
+        periodSeconds: 120
+      selectPolicy: Min
 
 nodeSelector: {}
 

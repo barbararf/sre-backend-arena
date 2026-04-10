@@ -19,3 +19,13 @@ spec:
     prefixes:
       - /grafana
     forceSlash: false
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: api-ratelimit
+  namespace: infra-gateway
+spec:
+  rateLimit:    
+    average: 500
+    burst: 100
