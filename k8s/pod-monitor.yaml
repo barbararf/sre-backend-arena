@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: wizard-api
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - desafio-jeitto
+  selector:
+    matchLabels:
+      app: wizard-api
+  podMetricsEndpoints:
+    - port: http-web
+      path: /metrics
+      interval: 15s

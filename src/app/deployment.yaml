@@ -6,7 +6,7 @@ metadata:
   labels:
     app: wizard-api
 spec:
-  replicas: 3 
+  replicas: 3
   selector:
     matchLabels:
       app: wizard-api
@@ -14,26 +14,27 @@ spec:
     metadata:
       labels:
         app: wizard-api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8000"
     spec:
       containers:
       - name: wizard-api
-        image: wizard-api:v2 
+        image: wizard-api:v2
         ports:
-        - containerPort: 8000        
+        - name: http-web
+          containerPort: 8000
         envFrom:
         - secretRef:
             name: wizard-api-env
-        resources:
-          limits:
-            memory: "350Mi"
         resources:
           requests:
             memory: "200Mi"
             cpu: "500m"
           limits:
             memory: "350Mi"
-            cpu: "1500m"            
-        
+            cpu: "1500m"
         readinessProbe:
           httpGet:
             path: /health
